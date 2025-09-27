@@ -1,0 +1,260 @@
+/* 🌍 Загальні стилі */
+body {
+  background: #FF9752;
+  border: 8px solid black;
+  border-radius: 20px;
+  margin: 20px;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+/* 🧢 Шапка сайту */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #222;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 50px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  margin-right: 10px;
+}
+
+.logo h1 {
+  font-size: 24px;
+  margin: 0;
+}
+
+/* 📌 Навігація */
+.navigation ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.navigation ul li {
+  margin-right: 40px;
+}
+
+.navigation a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navigation a:hover {
+  text-decoration: underline;
+}
+
+/* ✨ Анімації заголовків */
+.sub_title {
+  font-style: italic;
+  text-decoration: underline;
+  opacity: 0;
+  animation: fadeIn 5s forwards;
+}
+
+.sub_title2 {
+  background-color: #ED2700;
+  border-radius: 10px;
+  text-shadow: 2px 2px 5px #8888ff;
+  width: fit-content;
+  padding: 10px 15px;
+  color: white;
+  opacity: 0;
+  animation: fadeIn 5s forwards;
+}
+
+.sub_title3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 📱 Адаптивність */
+@media (max-width: 600px) {
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navigation ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .navigation ul li {
+    margin-right: 0;
+  }
+}
+
+/* 🖱️ Спливаюча панель при наведенні на Contacts */
+.contacts-hover {
+  position: relative;
+}
+
+.popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: black;
+  padding: 10px;
+  border-radius: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 10;
+}
+
+.popup-icon {
+  width: 30px;
+  height: 30px;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.popup-icon:hover {
+  opacity: 1;
+}
+
+.contacts-hover:hover .popup {
+  display: flex;
+}
+
+/* 📂 Спливаюче меню при наведенні на More */
+.more-hover {
+  position: relative;
+}
+
+.more-popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #333;
+  padding: 10px;
+  border-radius: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+
+.more-popup a {
+  color: white;
+  text-decoration: none;
+  font-weight: normal;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+}
+
+.more-popup a:hover {
+  background-color: #555;
+}
+
+.more-hover:hover .more-popup {
+  display: flex;
+}
+
+/* 🛍️ Товари */
+.product-link {
+  font-size: 20px;
+  font-weight: bold;
+  color: #000;
+  background-color: #fff;
+  border: 2px solid #fff;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 30px 20px;
+  display: inline-block;
+  text-align: center;
+}
+
+/* 🔙 Кнопка назад */
+.back-button {
+  background-color: #222;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+}
+
+/* 💬 Модалки */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  z-index: 999;
+}
+
+.modal-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 400px;
+  margin: 10% auto;
+  text-align: center;
+  position: relative;
+}
+
+.close {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.input-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.input-row input {
+  width: 45%;
+  padding: 8px;
+  font-size: 16px;
+}
+
+.buy-button {
+  background-color: #222;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 20px;
+}
+
+/* 📦 Показ модалок через checkbox */
+#modal-toggle-dubloons:checked ~ .modal:nth-of-type(1) { display: block; }
+#modal-toggle-coins:checked ~ .modal:nth-of-type(2) { display: block; }
+#modal-toggle-warning-dubloons:checked ~ .modal:nth-of-type(3) { display: block; }
+#modal-toggle-warning-coins:checked ~ .modal:nth-of-type(4) { display: block; }
